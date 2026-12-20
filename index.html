@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт канцелярских товаров</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Учёт канцелярских товаров</h1>
+      <p>Регистрация поступлений, выдач и контроль остатков</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="pageMessage" class="message" role="status"></div>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Товарных позиций</span>
+        <strong id="productCount">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Всего единиц на остатке</span>
+        <strong id="totalStock">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Низкий остаток</span>
+        <strong id="lowCount">0</strong>
+      </article>
+    </section>
+
+    <section class="forms-grid">
+      <article class="panel">
+        <h2>Добавить товар</h2>
+        <form id="productForm">
+          <label for="productName">Наименование</label>
+          <input id="productName" maxlength="120" required
+                 placeholder="Например, бумага А4">
+
+          <label for="categoryId">Категория</label>
+          <select id="categoryId" required></select>
+
+          <label for="unit">Единица измерения</label>
+          <input id="unit" maxlength="30" required
+                 placeholder="пачка, шт., коробка">
+
+          <label for="minimumStock">Минимальный остаток</label>
+          <input id="minimumStock" type="number" min="0" step="1"
+                 value="5" required>
+
+          <button type="submit">Сохранить товар</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Зарегистрировать операцию</h2>
+        <form id="movementForm">
+          <label for="movementType">Тип операции</label>
+          <select id="movementType">
+            <option value="in">Поступление</option>
+            <option value="out">Выдача</option>
+          </select>
+
+          <label for="movementProduct">Товар</label>
+          <select id="movementProduct" required></select>
+
+          <label for="quantity">Количество</label>
+          <input id="quantity" type="number" min="1" step="1" required>
+
+          <div id="supplierBlock">
+            <label for="supplierId">Поставщик</label>
+            <select id="supplierId"></select>
+          </div>
+
+          <div id="employeeBlock" hidden>
+            <label for="employeeId">Получатель</label>
+            <select id="employeeId"></select>
+          </div>
+
+          <label for="note">Примечание — необязательно</label>
+          <input id="note" maxlength="255" placeholder="Комментарий">
+
+          <button type="submit">Сохранить операцию</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel section-gap">
+      <div class="section-heading">
+        <h2>Остатки товаров</h2>
+        <input id="search" type="search"
+               placeholder="Поиск по товару или категории">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Товар</th>
+              <th>Категория</th>
+              <th>Единица</th>
+              <th>Остаток</th>
+              <th>Минимум</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel section-gap">
+      <h2>История операций</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Операция</th>
+              <th>Товар</th>
+              <th>Количество</th>
+              <th>Поставщик / получатель</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody id="movementsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

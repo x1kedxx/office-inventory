@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #172033;
+  background: #f3f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.header {
+  padding: 24px 0;
+  color: #fff;
+  background: #263b70;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+
+.header p {
+  margin: 0;
+  color: #dbe4ff;
+}
+
+main {
+  padding-top: 22px;
+  padding-bottom: 36px;
+}
+
+.stats,
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.forms-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-card,
+.panel {
+  padding: 18px;
+  border: 1px solid #e0e5ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px #14213d0a;
+}
+
+.stat-card span {
+  display: block;
+  color: #667085;
+  font-size: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 26px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+label {
+  display: block;
+  margin: 11px 0 5px;
+  font-size: 14px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid #cfd6e2;
+  border-radius: 7px;
+  font: inherit;
+}
+
+button {
+  margin-top: 15px;
+  border: 0;
+  color: #fff;
+  background: #3157a4;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #244584;
+}
+
+.section-gap {
+  margin-top: 16px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-heading input {
+  max-width: 340px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 9px;
+  border-bottom: 1px solid #e8ebf1;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  color: #596579;
+  background: #f8f9fc;
+}
+
+.low {
+  color: #a33c27;
+  font-weight: 700;
+}
+
+.normal {
+  color: #23734b;
+  font-weight: 700;
+}
+
+.message {
+  min-height: 22px;
+  margin-bottom: 10px;
+  color: #a33c27;
+}
+
+.message.success {
+  color: #23734b;
+}
+
+.empty {
+  color: #667085;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .stats,
+  .forms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .section-heading input {
+    max-width: none;
+  }
+
+  .header {
+    padding: 20px 0;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+}
